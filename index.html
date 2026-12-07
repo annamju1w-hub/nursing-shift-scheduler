@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년 6월 간호사 근무표 (가상 예시)</title>
+<style>
+:root{font-family:"Malgun Gothic",system-ui,sans-serif;color:#172536;background:#f4f6f8;font-size:14px}
+*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:1800px;margin:auto}h1{font-size:24px;margin:0 0 8px}p{line-height:1.6;margin:8px 0}.muted{color:#526174}.intro{margin-bottom:18px}.summary{display:flex;flex-wrap:wrap;gap:12px 28px;background:white;border:1px solid #ccd5df;padding:12px 16px;border-radius:5px;margin:14px 0}.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}.legend span{white-space:nowrap}.scroll{overflow:auto;max-height:calc(100vh - 270px);min-height:280px;border:1px solid #b7c3d0;background:white;position:relative;isolation:isolate}table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;font-size:13px}caption{text-align:left;padding:12px;font-weight:600}th,td{height:38px;padding:3px;border-right:1px solid #dce2e8;border-bottom:1px solid #dce2e8;text-align:center;width:58px;min-width:58px}thead th{position:sticky;top:0;background:#eaf0f6;z-index:3;height:48px}th.name{width:145px;min-width:145px;text-align:left;padding:6px 10px;position:sticky;left:0;background:#fff;z-index:2}thead th.name{z-index:5;background:#eaf0f6}.target{width:76px;min-width:76px}.total{width:49px;min-width:49px;background:#f6f8fa}.group-start>*{border-top:2px solid #7d8ea2}.group-tag{display:inline-block;min-width:28px;margin-right:6px;color:#435570;font-size:11px;font-weight:600}.rank{font-size:11px;color:#617084;margin-left:5px;font-weight:400}.weekday{display:block;font-weight:400;font-size:11px;margin-top:3px}.weekend{background:#f3f0eb;color:#70582e}select{width:100%;height:30px;border:1px solid transparent;border-radius:3px;background:transparent;font:inherit;font-weight:600;text-align:center;color:inherit;cursor:pointer}select:hover{border-color:#8096b1}select:focus-visible,input:focus-visible{outline:2px solid #215ac7;outline-offset:1px}select:disabled{opacity:1;color:#172536;cursor:default;border:1px solid #9aa8b8;background-image:none}td.locked{background:#edf0f4}.shift-D{background:#e6f0fc}.shift-E{background:#fff2d9}.shift-N{background:#ede8fa}.shift-O{background:#e8f2eb}.shift-T{background:#fbe9e7}input{width:62px;height:30px;border:1px solid #aab8c7;border-radius:3px;font:inherit;text-align:center;background:white}input:invalid{border-color:#b51d2b}tfoot th.name{background:#eaf0f6}tfoot td{background:#f3f6fa;font-weight:600}tfoot .row-label{display:block}.note{font-size:12px;color:#526174}.status{padding:10px 0;color:#526174}@media(max-width:700px){body{padding:12px}h1{font-size:21px}.scroll{max-height:65vh}.summary{gap:8px 18px}}
+</style>
+</head>
+<body>
+<main>
+<header class="intro">
+<h1>2027년 6월 간호사 근무표 (가상 예시)</h1>
+<p class="muted">가상 병동 · 21명 · 6월 1일(화)–30일(수) · 셀을 클릭해 근무를 선택하세요.</p>
+<p class="note">테두리가 있는 셀은 고정 배정입니다. O 목표는 A–D그룹 개인별로 0–30회 또는 미설정(빈칸)으로 입력합니다.</p>
+</header>
+<div class="legend" aria-label="근무 기호 안내"><span>D 데이</span><span>E 이브닝</span><span>N 나이트</span><span>O 휴무</span><span>T 교육</span><span>— 미입력</span></div>
+<div class="summary">
+<span>입력 <strong id="filled">0</strong> / 630칸</span>
+<span>미입력 <strong id="blank">0</strong>칸</span>
+<span>O 목표 설정 <strong id="target-count">0</strong> / 16명</span>
+<span>O 목표 합계 <strong id="target-sum">0</strong>회 <span class="note">(예시 목표 합계 192회)</span></span>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="근무표: 가로 및 세로 스크롤 가능">
+<table id="schedule"><caption>근무 입력 및 집계 · 횟수는 입력할 때 갱신됩니다.</caption></table>
+</div>
+<p class="status">현재는 입력 화면 단계입니다. 규칙 검사와 파일 저장·불러오기는 다음 단계에서 연결합니다. 창을 닫거나 새로고침하면 입력은 초기화됩니다.</p>
+<p class="note">가로로 스크롤해도 이름이 유지됩니다. 선택 상자에서 방향키로 항목을 선택하고 Tab 키로 다음 입력란으로 이동할 수 있습니다.</p>
+</main>
+<script>
+'use strict';
+// Synthetic demo data only. No real staff or ward records. UI prototype; no validation engine.
+const roster = [ ['CN',1,'CN'],['Nurse 01',1,'A'],['Nurse 02',1,'A'],['Nurse 03',1,'A'],['Nurse 04',1,'A'],['Nurse 05',2,'B'],['Nurse 06',2,'B'],['Nurse 07',2,'B'],['Nurse 08',2,'B'],['Nurse 09',3,'C'],['Nurse 10',3,'C'],['Nurse 11',3,'C'],['Nurse 12',3,'C'],['Nurse 13',4,'D'],['Nurse 14',4,'D'],['Nurse 15',4,'D'],['Nurse 16',4,'D'],['Nurse 17',1,'P'],['Nurse 18',2,'P'],['Nurse 19',3,'P'],['Nurse 20',4,'P'] ];
+const symbols=['D','E','N','O','T'];
+const training=new Set(['Nurse 02','Nurse 08','Nurse 11','Nurse 14','Nurse 16']);
+const fixedDay=new Set(['Nurse 01','Nurse 05','Nurse 09','Nurse 13']);
+const state={schedule:roster.map(()=>Array(30).fill('')),offTargets:{}};
+const inputs=[],rowCounts=[],dayCounts={};
+function element(tag,text,className){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(className)el.className=className;return el;}
+function fixedShift(name,day){if(name==='CN'){const w=new Date(Date.UTC(2027,5,day)).getUTCDay();return w===0||w===6?'O':day<=10?'D':'E';}if(day===9){if(training.has(name))return 'T';if(fixedDay.has(name))return 'D';}return '';}
+function paint(select){const cell=select.parentElement;cell.className=(select.disabled?'locked ':'')+(select.value?'shift-'+select.value:'');}
+function updateCounts(){
+ let filled=0;
+ for(let r=0;r<roster.length;r++){const counts={D:0,E:0,N:0,O:0,T:0,'':0};for(const s of state.schedule[r])counts[s]++;for(const s of [...symbols,''])rowCounts[r][s].textContent=counts[s];filled+=30-counts[''];}
+ for(const s of symbols)for(let d=0;d<30;d++)dayCounts[s][d].textContent=state.schedule.reduce((sum,row)=>sum+(row[d]===s?1:0),0);
+ document.getElementById('filled').textContent=filled;document.getElementById('blank').textContent=630-filled;
+}
+function updateTargets(){const values=Object.values(state.offTargets);document.getElementById('target-count').textContent=values.length;document.getElementById('target-sum').textContent=values.reduce((a,b)=>a+b,0);}
+const table=document.getElementById('schedule');const head=element('thead');const headers=element('tr');headers.append(element('th','그룹 · 이름','name'),element('th','O 목표','target'));
+for(let day=1;day<=30;day++){const w=new Date(Date.UTC(2027,5,day)).getUTCDay();const th=element('th',String(day),w===0||w===6?'weekend':'');th.scope='col';th.append(element('span',['일','월','화','수','목','금','토'][w],'weekday'));headers.append(th);}
+for(const s of [...symbols,'빈칸'])headers.append(element('th',s,'total'));for(const th of headers.children)th.scope='col';head.append(headers);table.append(head);
+const body=element('tbody');
+roster.forEach(([name,rank,group],r)=>{
+ const tr=element('tr');if(r===0||group!==roster[r-1][2])tr.className='group-start';
+ const label=element('th',undefined,'name');label.scope='row';label.append(element('span',group,'group-tag'),document.createTextNode(name),element('span','R'+rank,'rank'));tr.append(label);
+ const target=element('td',undefined,'target');
+ if(['A','B','C','D'].includes(group)){
+  const input=element('input');input.type='number';input.min='0';input.max='30';input.step='1';input.placeholder='—';input.setAttribute('aria-label',name+' O 목표');
+  input.addEventListener('input',()=>{if(input.value!==''&&input.validity.valid&&Number.isInteger(input.valueAsNumber))state.offTargets[name]=input.valueAsNumber;else delete state.offTargets[name];updateTargets();});
+  input.addEventListener('change',()=>{if(!input.validity.valid||input.validity.badInput){input.value='';delete state.offTargets[name];updateTargets();}});
+  target.append(input);
+ }else target.textContent='—';tr.append(target);
+ inputs[r]=[];
+ for(let day=1;day<=30;day++){
+  const td=element('td');const select=element('select');const fixed=fixedShift(name,day);state.schedule[r][day-1]=fixed;
+  for(const s of ['',...symbols]){const option=element('option',s||'—');option.value=s;select.append(option);}select.value=fixed;select.disabled=Boolean(fixed);select.dataset.nurse=name;select.dataset.day=String(day);
+  select.setAttribute('aria-label',name+' 6월 '+day+'일'+(fixed?' 고정 '+fixed:''));if(fixed)select.title='고정 배정: '+fixed;
+  select.addEventListener('change',()=>{state.schedule[r][day-1]=select.value;paint(select);updateCounts();});td.append(select);tr.append(td);paint(select);inputs[r].push(select);
+ }
+ rowCounts[r]={};for(const s of [...symbols,'']){const td=element('td','0','total');td.setAttribute('aria-label',name+' '+(s||'빈칸')+' 횟수');rowCounts[r][s]=td;tr.append(td);}body.append(tr);
+});table.append(body);
+const foot=element('tfoot');for(const s of symbols){const tr=element('tr');const label=element('th',s+' 인원','name');label.scope='row';tr.append(label,element('td','—','target'));dayCounts[s]=[];for(let day=1;day<=30;day++){const td=element('td','0');td.setAttribute('aria-label','6월 '+day+'일 '+s+' 인원');dayCounts[s].push(td);tr.append(td);}const note=element('td','날짜별 입력 인원','total');note.colSpan=6;tr.append(note);foot.append(tr);}table.append(foot);updateCounts();updateTargets();
+</script>
+</body>
+</html>
