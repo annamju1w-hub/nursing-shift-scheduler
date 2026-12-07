@@ -1,37 +1,55 @@
 # Nursing Shift Scheduler
 
-A web-based nursing shift scheduling prototype developed by a nursing student in South Korea.
+A customizable, web-based nursing shift scheduling prototype developed by a nursing student in South Korea.
+
+## Live Demo
+
+[Launch Nursing Shift Scheduler](https://annamju1w-hub.github.io/nursing-shift-scheduler/)
 
 ## Background
 
-During my nursing management practicum, I was assigned by a head nurse to create a monthly shift schedule for a hospital ward.
+During my nursing management practicum, a head nurse assigned me to create a monthly shift schedule for a hospital ward.
 
-Although scheduling software was available at the hospital, I observed that the head nurse still spent considerable time preparing schedules manually.
+Although the hospital already had scheduling software, I observed that the head nurse still spent considerable time preparing schedules manually.
 
-Nursing schedules involve many variables, including staffing requirements, consecutive shifts, days off, unexpected absences, and changes in staff availability.
+Unexpected absences, parental leave, staffing changes, and individual scheduling requirements make nursing schedules particularly complex.
 
-This experience led me to explore how AI-assisted software development could help address these challenges.
+This experience motivated me to explore how AI-assisted software development could make healthcare tools more flexible and accessible.
 
-## Current Features
+## Current Features (v0.2)
 
-- Interactive monthly shift schedule
-- Day, evening, night, off-duty, and training assignments
-- Color-coded shift categories
-- Automatic calculation of individual shift totals
-- Daily staffing counts
+- Customizable scheduling period
+- Automatic calendar and leap year calculation
+- Adjustable staff size and individual staff information
+- Customizable nursing groups
+- Customizable shift types, labels, and colors
 - Individual days-off targets
-- Fixed shift assignments
+- Locking and unlocking shift assignments
+- Real-time individual shift totals
+- Daily staffing counts
 - Browser-based operation without installation
-
-## How to Use
-
-1. Download `index.html`.
-2. Open the file in a web browser.
-3. Select shifts for each nurse.
-4. Review the automatically updated staffing and shift totals.
 
 ## Development Roadmap
 
-- [x] Interactive scheduling interface
-- [x] Real-time shift and staffing calculations
-- [ ] Automatic
+- [x] v0.1 - Initial scheduling interface and shift calculations
+- [x] v0.2 - Customizable scheduling environment
+- [ ] v0.3 - Scheduling rule validation
+- [ ] v0.4 - Data saving, loading, and spreadsheet integration
+- [ ] v0.5 - Automatic scheduling and constraint optimization
+- [ ] v1.0 - AI-assisted natural language scheduling
+
+## Project Goal
+
+My goal is to develop a scheduling tool that can adapt to changing conditions in healthcare environments.
+
+I am interested in bridging the gap between healthcare expertise and software development through AI, allowing healthcare professionals to translate their practical needs into accessible software tools.
+
+## Privacy and Disclaimer
+
+All sample staff information is fictional.
+
+This project is an early-stage educational prototype and is not intended for actual clinical staffing decisions.
+
+## License
+
+MIT License.
