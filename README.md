@@ -4,10 +4,20 @@ A web-based nursing shift scheduling application that combines manual scheduling
 
 Developed by a nursing student in South Korea, this project originated from real-world scheduling challenges observed during a nursing management practicum.
 
-
 ## Live Demo
 
 [Launch Nursing Shift Scheduler](https://annamju1w-hub.github.io/nursing-shift-scheduler/)
+
+The app opens a blank roster for the current month. To explore a completed schedule, open **도움말** (Help) and select **9월 예시 열기** (Open September example).
+
+## Quick Start
+
+1. Select the month and review the staff list, shift patterns, and ward rules.
+2. Enter fixed shifts, days off, and training dates. Use **희망 O** for optional days-off requests.
+3. Select **자동 생성** to compare up to three schedules. Review staffing substitutions and any exceptions before applying a candidate.
+4. Save a JSON file before closing the page. Reopen it to continue editing. Excel and CSV are export formats.
+
+For offline use, choose **Code → Download ZIP**, extract the archive, and open `index.html` in Chrome or Edge.
 
 ## Background
 
@@ -19,7 +29,7 @@ Unexpected absences, parental leave, staffing changes, and individual scheduling
 
 This experience motivated me to explore how AI-assisted software development could make healthcare tools more flexible and accessible.
 
-## Current Features (v0.11)
+## Current Features (v0.12)
 
 ### Automatic Scheduling
 - Constraint-based automatic shift scheduling using HiGHS
@@ -81,10 +91,11 @@ This experience motivated me to explore how AI-assisted software development cou
 - [x] v0.9 – Multiple scheduling candidates and comparison
 - [x] v0.10 – Night shift fairness optimization
 - [x] v0.11 – Charge nurse scheduling refinement
+- [x] v0.12 – Blank current-month roster on startup and an optional September example
 
 ### Planned Improvements
 
-- [ ] Excel import and external schedule validation
+- [ ] Usability testing with nurses and ward managers
 - [ ] Improved spreadsheet-style editing
 - [ ] Long-term workload balancing across multiple months
 - [ ] Weekend and public holiday fairness
@@ -92,13 +103,13 @@ This experience motivated me to explore how AI-assisted software development cou
 - [ ] Flexible staff group and shift type configuration
 - [ ] Scheduling rule presets for different wards
 - [ ] Improved scheduling feasibility analysis
+- [ ] Excel import and external schedule validation after usability testing
 
 ### Long-Term Vision
 
 - [ ] Support for multiple hospital and ward environments
 - [ ] Advanced scheduling analytics
 - [ ] AI-assisted natural language scheduling configuration
-
 
 ## Project Goal
 
