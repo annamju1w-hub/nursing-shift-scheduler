@@ -1,6 +1,9 @@
 # Nursing Shift Scheduler
 
-A customizable, web-based nursing shift scheduling prototype developed by a nursing student in South Korea.
+A web-based nursing shift scheduling application that combines manual scheduling, customizable ward-specific rules, and mathematical optimization to generate practical nurse rosters.
+
+Developed by a nursing student in South Korea, this project originated from real-world scheduling challenges observed during a nursing management practicum.
+
 
 ## Live Demo
 
@@ -16,27 +19,85 @@ Unexpected absences, parental leave, staffing changes, and individual scheduling
 
 This experience motivated me to explore how AI-assisted software development could make healthcare tools more flexible and accessible.
 
-## Current Features (v0.2)
+## Current Features (v0.11)
 
-- Customizable scheduling period
-- Automatic calendar and leap year calculation
-- Adjustable staff size and individual staff information
-- Customizable nursing groups
-- Customizable shift types, labels, and colors
-- Individual days-off targets
-- Locking and unlocking shift assignments
-- Real-time individual shift totals
-- Daily staffing counts
-- Browser-based operation without installation
+### Automatic Scheduling
+- Constraint-based automatic shift scheduling using HiGHS
+- Up to three distinct scheduling candidates
+- Candidate comparison and manual selection
+- Preservation of fixed assignments during generation
+- Automatic staffing coverage and grade-based substitution
+
+### Customizable Scheduling Rules
+- Mandatory constraints, approval-based exceptions, and soft preferences
+- Configurable minimum days off and night shift limits
+- Consecutive working day and night shift restrictions
+- Shift transition restrictions
+- Previous-month scheduling history integration
+
+### Fairness and Workload Distribution
+- Balanced distribution of days off
+- Balanced distribution of night shifts
+- Individual days-off priorities
+- Preferred days-off requests
+- Adjustable optimization priorities
+
+### Staff and Schedule Management
+- Customizable staff names and group sizes
+- Monthly shift pattern assignments (D/N or E/N)
+- Dedicated night shift staff management
+- Charge nurse scheduling rules
+- Special activity assignments (education, conferences, etc.)
+- Real-time scheduling conflict detection
+- Manual editing with undo and redo
+
+### Data Management
+- Excel (.xlsx) export
+- CSV export
+- JSON save and load
+- Offline operation without installation
+- Client-side computation without a dedicated server
+
+## Technology Stack
+
+- HTML, CSS, JavaScript
+- WebAssembly (WASM)
+- HiGHS Optimization Solver
+- Mixed-Integer Linear Programming (MILP)
+- Web Workers
 
 ## Development Roadmap
 
-- [x] v0.1 - Initial scheduling interface and shift calculations
-- [x] v0.2 - Customizable scheduling environment
-- [ ] v0.3 - Scheduling rule validation
-- [ ] v0.4 - Data saving, loading, and spreadsheet integration
-- [ ] v0.5 - Automatic scheduling and constraint optimization
-- [ ] v1.0 - AI-assisted natural language scheduling
+### Completed
+
+- [x] v0.1 – Initial scheduling interface and shift calculations
+- [x] v0.2 – Customizable scheduling environment
+- [x] v0.3 – Automatic scheduling and rule validation
+- [x] v0.4 – Grade-based staff substitution
+- [x] v0.5 – Configurable rules and exception approval
+- [x] v0.6 – Dynamic staff management
+- [x] v0.7 – Excel export
+- [x] v0.8 – Balanced days-off distribution
+- [x] v0.9 – Multiple scheduling candidates and comparison
+- [x] v0.10 – Night shift fairness optimization
+- [x] v0.11 – Charge nurse scheduling refinement
+
+### Planned Improvements
+
+- [ ] Excel import and external schedule validation
+- [ ] Improved spreadsheet-style editing
+- [ ] Long-term workload balancing across multiple months
+- [ ] Weekend and public holiday fairness
+- [ ] Customizable ward-specific staffing requirements
+- [ ] Flexible staff group and shift type configuration
+- [ ] Scheduling rule presets for different wards
+- [ ] Improved scheduling feasibility analysis
+
+### Long-Term Vision
+
+- [ ] Support for multiple hospital and ward environments
+- [ ] Advanced scheduling analytics
+- [ ] AI-assisted natural language scheduling configuration
 
 ## Project Goal
 
