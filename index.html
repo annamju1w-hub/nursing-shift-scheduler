@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>병동 근무표 · v0.11 · 근무 규칙</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>병동 근무표 · v0.12 · 근무 규칙</title>
 <style>*{box-sizing:border-box} :root{--bg:#f4f7f8;--ink:#192d3b;--line:#dfe6e9;--muted:#5c6e7a;--green:#096958;--red:#b83531;--shade:#f8fafb;font:14px/1.45 "Pretendard","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
 body,h1,h2,p{margin:0}button,input,select{color:inherit;font:inherit}button{white-space:nowrap;cursor:pointer;border:1px solid #d8e1e4;background:white;border-radius:8px;padding:8px 13px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover:not(:disabled){background:#edf5f2;color:var(--green);border-color:#92b7ae}button:disabled{cursor:default;opacity:.4}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #148476;outline-offset:1px}
 svg:not(.logo){width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -136,7 +136,7 @@ dialog.candidates{width:min(1550px,97vw);height:95vh;max-height:95vh}
 <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"/></symbol>
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
 </defs></svg>
-<header><div class="brand"><svg viewBox="0 0 36 36" class="logo"><rect width="36" height="36" rx="10" fill="#096958"/><path d="M8 11h20M8 18h20M8 25h20" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><path d="M12 8v6m11 1v6m-8 1v6" stroke="#81ebba" stroke-width="4" stroke-linecap="round"/></svg>병동 근무표 <span class="badge">v0.11</span></div>
+<header><div class="brand"><svg viewBox="0 0 36 36" class="logo"><rect width="36" height="36" rx="10" fill="#096958"/><path d="M8 11h20M8 18h20M8 25h20" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><path d="M12 8v6m11 1v6m-8 1v6" stroke="#81ebba" stroke-width="4" stroke-linecap="round"/></svg>병동 근무표 <span class="badge">v0.12</span></div>
 <nav><button id="new"><svg><use href="#plus"/></svg>새 근무표</button><button id="loadBtn"><svg><use href="#load"/></svg>불러오기</button><input type="file" hidden id="file" accept=".json,application/json"><button id="saveBtn"><svg><use href="#save"/></svg>저장</button><button id="excel" title="근무표와 전산용 시트를 .xlsx로 저장"><svg><use href="#save"/></svg>엑셀 내보내기</button><button id="csv">CSV 내보내기</button><button id="helpBtn" title="사용 안내" aria-label="사용 안내"><svg><use href="#help"/></svg></button></nav></header>
 <main>
 <section class="top"><div><div class="over">실습 병동 <span>·</span> <span id="staffCount"></span> <span id="sampleMark"></span></div><h1 id="title"></h1></div><div class="row"><button id="roster"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2M18 7v6m-3-3h6"/></svg>인원 관리</button><button id="historyBtn"><svg><use href="#clock"/></svg>전월 6일</button><button id="rules">근무 규칙</button><button id="settings"><svg><use href="#gear"/></svg>월 설정</button>
@@ -822,7 +822,9 @@ const $=id=>document.getElementById(id), by=(id,fn)=>$(id).onclick=fn, clone=str
 const labels={D:"데이",E:"이브닝",N:"나이트",O:"휴무",T:"특수활동"};
 demo.staff.forEach(u=>u.priority??=1);
 demo.seq=nextNumbers(demo.staff);demo.rules=defaults();demo.grants={};
-let s=clone(demo),undo=[],redo=[],cursor=null,tool="",report,worker,toastTimer,dirty=false,sample=true;
+const today=new Date();
+const currentMonth=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0");
+let s=blank(currentMonth),undo=[],redo=[],cursor=null,tool="",report,worker,toastTimer,dirty=false,sample=false;
 const grid=$("grid"),pop=$("pop"),modal=$("modal"), esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const eachDay=fn=>Array.from({length:days(s.month)},(_,d)=>fn(d)).join("");
 const toolList=["",...codes,"wish","erase"];
@@ -1119,13 +1121,13 @@ by("new",()=>{
 function download(name,content,type){
  const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([content],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
-by("saveBtn",()=>{download("간호사근무표_v0.11_"+s.month+".json",JSON.stringify({version:7,...s}),"application/json");dirty=false});
+by("saveBtn",()=>{download("간호사근무표_v0.12_"+s.month+".json",JSON.stringify({version:7,...s}),"application/json");dirty=false});
 by("csv",()=>{
  if(report.issues.some(z=>!z.forecast))return dialog("내보내기 전 충돌 확인","필수 위반이나 미승인 예외를 먼저 해결하세요. 작성 중인 표는 ‘저장’으로 JSON 파일에 보관할 수 있습니다.",[["닫기",close],["검사 결과 보기",()=>review(s,report),true]]);
  let data=[["직원","표시 이름","등급","근무 형태",...Array.from({length:days(s.month)},(_,d)=>s.month+"-"+String(d+1).padStart(2,"0")),...codes,"확정일","희망 휴무일","대치 내역","예외 승인"]];
  s.staff.forEach((u,i)=>data.push([u.id,u.name,grade(s,i),mode(i),...u.assign,...codes.map(x=>report.stats[i][x]),...[u.locked,u.wish].map(r=>r.flatMap((v,d)=>v?[d+1+"일"]:[]).join(" ")),report.swaps.filter(z=>z.i===i).map(z=>(z.d+1)+"일 "+z.x+" "+z.from+"→"+z.to).join(" / "),report.exceptions.filter(z=>z.i===i).map(z=>(z.monthly?"월간 ":z.d+1+"일 ")+z.why).join(" / ")]));
  fields.forEach(x=>data.push([x+" 인원","","","",...report.col.map(c=>c[x])]));
- download("간호사근무표_v0.11_"+s.month+".csv","\ufeff"+data.map(r=>r.map(x=>'"'+(/^[=+@\-\t\r]/.test(String(x).trimStart())?"'":"")+String(x).replaceAll('"','""')+'"').join(",")).join("\r\n"),"text/csv;charset=utf-8")
+ download("간호사근무표_v0.12_"+s.month+".csv","\ufeff"+data.map(r=>r.map(x=>'"'+(/^[=+@\-\t\r]/.test(String(x).trimStart())?"'":"")+String(x).replaceAll('"','""')+'"').join(",")).join("\r\n"),"text/csv;charset=utf-8")
 });
 const validMonth=m=>typeof m==="string"&&/^(19\d\d|20\d\d|2100)-(0[1-9]|1[0-2])$/.test(m);
 function parseFile(raw){
@@ -1200,7 +1202,7 @@ $("file").onchange=async e=>{
 };
 by("clearAuto",()=>ask("자동 배정만 지우기","직접 확정한 근무와 희망 휴무, 월 설정은 그대로 두고 나머지 배정을 지울까요?",()=>change(()=>s=trimGrants(pins(s))),"지우기"));
 by("helpBtn",()=>dialog("근무표 사용 안내",`
-<h3>시작하기</h3><p>처음에는 9월 생성 예시가 열립니다. ‘자동 배정만 지우기’로 확정 일정과 희망만 남기거나, ‘새 근무표’로 빈 표를 만드세요. ‘월 설정’에서 일반 직원의 근무 형태와 P별 N 목표를 확인하세요.</p>
+<h3>시작하기</h3><p>처음 열면 이번 달 빈 근무표가 표시됩니다. ‘새 근무표’에서 다른 달을 선택하거나 ‘불러오기’로 저장한 일정을 여세요. 연습용 일정은 아래 ‘9월 예시 열기’에서만 불러옵니다. ‘월 설정’에서 일반 직원의 근무 형태와 P별 N 목표를 확인하세요.</p>
 <h3>일반 교대 나이트</h3><p>기본 최소 4회는 승인 예외, 최대 6회는 필수입니다. CN과 P 전담은 제외합니다. 모두 충족하기 어려우면 ‘예외안 찾기’에서 후보를 검토하고 적용 전 부족한 직원과 횟수를 확인하세요. ‘근무 규칙’의 ‘일반 교대 나이트 균형’은 전체 일반 교대의 횟수 차이를 줄입니다.</p><h3>후보 비교</h3><p>기본 설정, 휴무·나이트 균형, 대치 최소화 순으로 최대 3개를 탐색합니다. 이름은 계산할 때 강조한 목표입니다. 사용하지 않는 선호는 꺼진 채로 유지됩니다. 첫 결과부터 검토할 수 있고, 같은 표는 한 번만 표시합니다. 직원별 비교와 차이 표시로 확인한 뒤 한 후보를 적용하세요. 적용 전 닫으면 원래 표가 유지됩니다.</p><h3>인원 관리</h3><p>‘인원 관리’에서 A~D 그룹과 P 전담 직원을 추가하거나 삭제합니다. 일반 교대는 근무 형태를, P는 현장 등급과 월 N 목표를 선택하세요. 이름은 기존처럼 표 왼쪽에서 클릭해 변경합니다. 삭제는 현재 표에만 적용되며 실행 취소로 되돌릴 수 있습니다. 남은 직원의 배정과 확정은 유지됩니다. 인원을 바꾼 뒤에는 ‘자동 생성’으로 재배정하세요. CN은 1명이고 현장 정원은 시프트당 4명입니다.</p>
 <h3>편집</h3><p>셀을 클릭해 D 데이, E 이브닝, N 나이트, O 휴무, T 특수활동을 선택하세요. 위 도구를 먼저 누르면 여러 셀을 연속 입력할 수 있습니다. 확정은 모서리 삼각형, 희망 O는 별입니다. 희망은 기존 배정을 바꾸지 않으며 다시 누르면 취소됩니다.</p>
 <p>방향키로 이동하고 영문 근무 기호로 직접 입력하세요. Delete는 해당 칸과 희망을 지웁니다. 엑셀에서 복사한 기호를 Ctrl+V로 붙여넣으면 빈칸을 건너뛰고 나머지를 확정합니다. Ctrl+Z와 Ctrl+Y로 되돌리거나 다시 적용합니다.</p>
@@ -1208,7 +1210,7 @@ by("helpBtn",()=>dialog("근무표 사용 안내",`
 <p>각 시프트는 A~D 한 명씩 필요합니다. CN의 현장 근무는 E만 가능합니다. 고정 휴무는 금·토가 기본이며 월 설정에서 조정합니다. CN과 P는 본인 등급을 맡습니다. 직원 이름은 왼쪽에서 클릭해 바꿀 수 있습니다. T는 근무일로만 계산합니다. 월 경계까지 보려면 전월 6일을 입력하세요.</p>
 <h3>휴무와 대치</h3><p>‘근무 규칙’에서 월 휴무 균등 배분과 상위 등급 대치 최소화의 중요도를 정하세요. CN도 일반 교대와 동일한 기준으로 비교합니다. P 전담은 별도 월 목표를 따릅니다. 균등 배분은 휴무 차이 1일 이내를 목표로 하며, 날짜별 정원과 필수 규칙, 확정값이 우선합니다. 상위 등급 대치 비용은 등급 차이의 제곱입니다.</p><p>중요도를 바꾼 다음 ‘자동 생성’으로 다시 계산하세요. 이미 채워진 표에서는 현재 표와 휴무 차이 및 대치 횟수를 비교할 수 있습니다. ‘검사 결과 보기’에서 휴무 일수별 인원을 확인하세요.</p><h3>근무 규칙과 예외</h3><p>필수 조건이 충돌하면 입력을 되돌립니다. 승인 예외는 직접 확인한 경우에만 허용합니다. 권장은 생성 중 가급적 반영하고, 미사용 조건은 계산에서 제외합니다. 근무표의 ‘대치’ 버튼에서 승인을 취소할 수 있습니다. 일반 교대의 지정 형태 밖 D/E 근무는 본인 등급만 맡습니다. 직접 입력한 근무가 기존 자동 배정과 충돌하면 자동 배정을 지울지 먼저 확인합니다.</p><p>계산에 실패한 경우 ‘예외안 찾기’로 승인 가능한 조건만 완화한 후보를 찾을 수 있습니다. 제안은 적용 전에 검토하세요. 예외를 승인해도 필수 조건은 유지됩니다.</p>
 <h3>엑셀 내보내기</h3><p>‘근무표’ 시트에서 근무 코드를 바꾸면 집계와 ‘전산용’ 시트의 근무 코드도 바뀝니다. 전산용 시트는 직원 한 명의 하루가 한 행입니다. 필요한 열을 복사해 병원 양식에 값으로 붙여넣으세요. 직원 ID는 프로그램 내부 번호입니다.</p><p>원본 열과 희망 휴무는 내보낸 시점의 기록입니다. 엑셀은 날짜별 현장 인원을 표시하며, 편집 후 근무 규칙과 대치 여부를 다시 판정하지 않습니다. 엑셀에서 수정한 내용은 앱에 자동으로 반영되지 않습니다.</p><h3>저장</h3><p>창을 닫기 전에 JSON으로 저장하세요. CSV는 열람용이며 필수 위반과 미승인 예외를 해결한 뒤 내보낼 수 있습니다. 이 파일은 설치나 외부 서버 없이 로컬에서 계산합니다.</p>
-<p class="muted">병동 근무표 v0.11 · HiGHS.js 1.16.0 · MIT</p>`,[["9월 예시 복원",()=>ask("예시 복원","현재 표를 2026년 9월 가상 예시로 바꿀까요?",()=>{change(()=>{s=clone(demo);cursor=null});sample=true;showGrid()},"복원")],["닫기",close,true]]));
+<p class="muted">병동 근무표 v0.12 · HiGHS.js 1.16.0 · MIT</p>`,[["9월 예시 열기",()=>ask("9월 예시 열기","현재 표를 2026년 9월 가상 예시로 바꿀까요?",()=>{change(()=>{s=clone(demo);cursor=null});sample=true;showGrid()},"예시 열기")],["닫기",close,true]]));
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 
 // Roster edits are staged. Keep shifts, wishes and grants attached to the
@@ -1447,7 +1449,7 @@ by("excel",()=>{
  if(report.issues.some(z=>!z.forecast))return dialog("내보내기 전 충돌 확인","필수 위반이나 미승인 예외를 먼저 해결하세요. 작성 중인 표는 JSON으로 저장할 수 있습니다.",[["닫기",close],["검사 결과 보기",()=>review(s,report),true]]);
  try{
   const file=excelFile(s,report);
-  download("간호사근무표_v0.11_"+s.month+".xlsx",file,file.type);
+  download("간호사근무표_v0.12_"+s.month+".xlsx",file,file.type);
   msg("엑셀의 근무표와 전산용 시트를 확인하세요."+(report.empty?" 미입력 "+report.empty+"칸은 비워 두었습니다.":""))
  }catch(e){console.error(e);msg("엑셀 파일을 만들지 못했습니다. CSV로도 내보낼 수 있습니다.")}
 });
