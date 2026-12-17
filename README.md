@@ -99,6 +99,7 @@ This experience motivated me to explore how AI-assisted software development cou
 - [ ] Advanced scheduling analytics
 - [ ] AI-assisted natural language scheduling configuration
 
+
 ## Project Goal
 
 My goal is to develop a scheduling tool that can adapt to changing conditions in healthcare environments.
